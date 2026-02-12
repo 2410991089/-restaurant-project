@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout</title>
+    <style>
+         :root {
+            --brand: #0d2b6b;
+            --bg: #f4f6f3;
+            --card: #ffffff;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: "Inter", "Poppins", Arial, sans-serif;
+            background: var(--bg);
+            color: #222;
+            padding: 36px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--brand);
+            margin: 0 0 20px;
+            font-size: 28px;
+        }
+        
+        .grid {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        /* left column payment methods */
+        
+        .methods {
+            flex: 1 1 420px;
+            min-width: 320px;
+        }
+        
+        .method {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e6e6e8;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all .15s ease;
+            background: #fff;
+        }
+        
+        .method.active {
+            border-color: var(--brand);
+            box-shadow: 0 6px 18px rgba(13, 43, 107, 0.06);
+            transform: translateY(-2px);
+        }
+        
+        .method img.logo {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+        
+        .method .title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #0b2346;
+        }
+        /* right column details area */
+        
+        .panel {
+            flex: 1 1 460px;
+            min-width: 320px;
+            background: #fbfcfd;
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid #eef0f2;
+        }
+        
+        .panel h3 {
+            margin: 0 0 12px;
+            color: #0b2346;
+            font-size: 16px;
+        }
+        
+        .qr-box {
+            text-align: center;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px dashed #e6e9ee;
+            background: #fff;
+        }
+        
+        .qr-box img {
+            width: 230px;
+            height: 230px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .amount {
+            font-weight: 700;
+            margin-top: 12px;
+            font-size: 18px;
+            color: #0d2b6b;
+        }
+        
+        .timer {
+            margin-top: 8px;
+            color: #666;
+        }
+        /* card form */
+        
+        .field {
+            margin-bottom: 10px;
+        }
+        
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #dbe3ee;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--brand);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        
+        .muted {
+            color: #666;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        /* full-screen success overlay */
+        
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 9999;
+        }
+        
+        .success-inner {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 20px;
+            background: #0edd37;
+            /* green bg behind image */
+            border-radius: 14px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .success-inner img {
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.2));
+        }
+        
+        .success-inner h2 {
+            color: rgb(6, 6, 6);
+            margin-top: 18px;
+            font-size: 26px;
+        }
+        /* small helpers */
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .small {
+            font-size: 13px;
+            color: #555;
+        }
+        
+        @media (max-width:880px) {
+            .grid {
+                flex-direction: column;
+            }
+            .panel,
+            .methods {
+                min-width: unset;
+            }
+            .qr-box img {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h1>Checkout — Select Payment</h1>
+        <div class="grid">
+            <div class="methods" id="methods">
+                <div class="method" data-method="Cash on Delivery">
+                    <div class="title">💵 Cash on Delivery</div>
+                </div>
+
+                <div class="method" data-method="UPI" data-sub="Paytm">
+                    <img class="logo" src="paytm.jpeg" alt="Paytm">
+                    <div>
+                        <div class="title">UPI — Paytm</div>
+                        <div class="small">Scan QR to pay</div>
+                    </div>
+                </div>
+
+                <div class="method" data-method="UPI" data-sub="Google Pay">
+                    <img class="logo" src="pay.jpeg" alt="GPay">
+                    <div>
+                        <div class="title">UPI — Google Pay</div>
+                        <div class="small">Scan QR to pay</div>
+                    </div>
+                </div>
+
+                <div class="method" data-method="UPI" data-sub="PhonePe">
+                    <img class="logo" src="phonepe.jpeg" alt="PhonePe">
+                    <div>
+                        <div class="title">UPI — PhonePe</div>
+                        <div class="small">Scan QR to pay</div>
+                    </div>
+                </div>
+
+                <div class="method" data-method="PayPal">
+                    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                    <div>
+                        <div class="title">PayPal</div>
+                        <div class="small">Use PayPal app / web</div>
+                    </div>
+                </div>
+
+                <div class="method" data-method="Card">
+                    <img class="logo" src="credit.jpeg" alt="Card">
+                    <div>
+                        <div class="title">Credit / Debit Card</div>
+                        <div class="small">Enter card details</div>
+                    </div>
+                </div>
+
+                <div class="method" data-method="NetBanking">
+                    <img class="logo" src="bank.jpeg" alt="NetBanking">
+                    <div>
+                        <div class="title">Net Banking</div>
+                        <div class="small">Choose your bank</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="panel">
+                <h3 id="panelTitle">Choose a payment method</h3>
+
+                <!-- QR section (UPI / PayPal will use same static QR image) -->
+                <div id="qrSection" class="hidden">
+                    <div class="qr-box">
+                        <img src="qr.jpeg" alt="QR" id="qrImg">
+                        <div class="amount" id="qrAmount">Scan to Pay ₹0</div>
+                        <div class="timer" id="qrTimer">Time Left: 02:00</div>
+                        <div style="margin-top:12px;">
+                            <button class="btn" id="qrDoneBtn">Payment Done</button>
+                        </div>
+                        <div class="muted">If your session expires, click the payment method again to restart.</div>
+                    </div>
+                </div>
+
+                <!-- Card form -->
+                <div id="cardSection" class="hidden">
+                    <h3>Card Payment</h3>
+                    <div class="field"><input id="cardName" placeholder="Name on card" /></div>
+                    <div class="field"><input id="cardNumber" placeholder="Card number (xxxx xxxx xxxx xxxx)" maxlength="19" /></div>
+                    <div style="display:flex; gap:10px;">
+                        <div style="flex:1" class="field"><input id="cardExp" placeholder="MM/YY" maxlength="5" /></div>
+                        <div style="width:110px" class="field"><input id="cardCvv" placeholder="CVV" maxlength="4" /></div>
+                    </div>
+                    <button class="btn" id="cardPay">Pay Now</button>
+                    <div class="muted">This is a simulated payment for demo purposes only.</div>
+                </div>
+
+                <!-- Net banking -->
+                <div id="netSection" class="hidden">
+                    <h3>Net Banking</h3>
+                    <div class="field">
+                        <select id="bankSelect">
+              <option value="">Select bank</option>
+              <option>SBI</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+              <option>Kotak Mahindra</option>
+            </select>
+                    </div>
+                    <button class="btn" id="bankPay">Proceed to Pay</button>
+                    <div class="muted">This is a simulated net-banking flow for demo.</div>
+                </div>
+
+                <!-- COD / quick info -->
+                <div id="codSection" class="hidden">
+                    <h3>Cash on Delivery</h3>
+                    <p class="small">You will pay at delivery. Click confirm to place the order.</p>
+                    <button class="btn" id="codConfirm">Confirm Order (Cash on Delivery)</button>
+                </div>
+
+                <div id="info" class="hidden small" style="margin-top:14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- full-screen success overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-inner">
+            <img src="suc11.png" alt="Success">
+            <h2>Thank you for your order!</h2>
+        </div>
+    </div>
+
+    <script>
+        // Utilities & DOM
+        const methods = document.querySelectorAll('.method');
+        const panelTitle = document.getElementById('panelTitle');
+        const qrSection = document.getElementById('qrSection');
+        const cardSection = document.getElementById('cardSection');
+        const netSection = document.getElementById('netSection');
+        const codSection = document.getElementById('codSection');
+        const info = document.getElementById('info');
+
+        const qrAmountEl = document.getElementById('qrAmount');
+        const qrTimerEl = document.getElementById('qrTimer');
+        const qrDoneBtn = document.getElementById('qrDoneBtn');
+        const qrImg = document.getElementById('qrImg');
+
+        const cardPayBtn = document.getElementById('cardPay');
+        const bankPayBtn = document.getElementById('bankPay');
+        const codConfirm = document.getElementById('codConfirm');
+        const bankSelect = document.getElementById('bankSelect');
+
+        const successOverlay = document.getElementById('successOverlay');
+
+        // Read cart from localStorage
+        function readCart() {
+            try {
+                const raw = localStorage.getItem('cart');
+                if (!raw) return [];
+                return JSON.parse(raw);
+            } catch {
+                return [];
+            }
+        }
+
+        function computeTotalFromCart() {
+            const items = readCart();
+            let t = 0;
+            items.forEach(it => {
+                const price = typeof it.price === 'number' ? it.price : parseFloat(String(it.price).replace(/[^0-9.\-]/g, '')) || 0;
+                const qty = parseInt(it.quantity || it.qty || 1, 10) || 1;
+                t += price * qty;
+            });
+            return Math.round((t + Number.EPSILON) * 100) / 100;
+        }
+
+        // total amount: prefer localStorage.cartTotal, otherwise compute
+        const storedTotal = localStorage.getItem('cartTotal');
+        let totalAmount = storedTotal ? parseFloat(storedTotal) : computeTotalFromCart();
+        if (isNaN(totalAmount)) totalAmount = computeTotalFromCart();
+
+        // state
+        let activeMethod = null;
+        let qrCountdown = null;
+        let remainingSecs = 0;
+
+        function clearActiveUI() {
+            methods.forEach(m => m.classList.remove('active'));
+            qrSection.classList.add('hidden');
+            cardSection.classList.add('hidden');
+            netSection.classList.add('hidden');
+            codSection.classList.add('hidden');
+            info.classList.add('hidden');
+            stopQRTimer();
+        }
+
+        function showPanelFor(methodInfo) {
+            clearActiveUI();
+            panelTitle.textContent = methodInfo.title;
+            if (methodInfo.type === 'UPI' || methodInfo.type === 'PayPal') {
+                // show QR (same image) and amount
+                qrSection.classList.remove('hidden');
+                qrAmountEl.textContent = `Scan to Pay ₹${Number(totalAmount).toFixed(2)}`;
+                qrTimerEl.textContent = `Time Left: 02:00`;
+                startQRTimer(120);
+            } else if (methodInfo.type === 'Card') {
+                cardSection.classList.remove('hidden');
+            } else if (methodInfo.type === 'NetBanking') {
+                netSection.classList.remove('hidden');
+            } else if (methodInfo.type === 'COD') {
+                codSection.classList.remove('hidden');
+            }
+        }
+
+        // Method click handlers
+        methods.forEach(m => {
+            m.addEventListener('click', () => {
+                methods.forEach(x => x.classList.remove('active'));
+                m.classList.add('active');
+
+                const method = m.getAttribute('data-method');
+                const sub = m.getAttribute('data-sub') || '';
+                activeMethod = method === 'UPI' ? 'UPI (' + sub + ')' : method;
+
+                if (method === 'UPI') {
+                    showPanelFor({
+                        type: 'UPI',
+                        title: `Pay with ${sub} (UPI)`
+                    });
+                } else if (method === 'PayPal') {
+                    showPanelFor({
+                        type: 'PayPal',
+                        title: 'Pay with PayPal'
+                    });
+                } else if (method === 'Card') {
+                    showPanelFor({
+                        type: 'Card',
+                        title: 'Pay with Card'
+                    });
+                } else if (method === 'NetBanking') {
+                    showPanelFor({
+                        type: 'NetBanking',
+                        title: 'Net Banking'
+                    });
+                } else {
+                    // Cash on Delivery
+                    activeMethod = 'Cash on Delivery';
+                    showPanelFor({
+                        type: 'COD',
+                        title: 'Cash on Delivery'
+                    });
+                }
+            });
+        });
+
+        // QR timer logic
+        function startQRTimer(seconds) {
+            stopQRTimer();
+            remainingSecs = seconds;
+            qrCountdown = setInterval(() => {
+                if (remainingSecs <= 0) {
+                    stopQRTimer();
+                    qrTimerEl.textContent = 'Session expired. Click the UPI method again to restart.';
+                    return;
+                }
+                const mins = Math.floor(remainingSecs / 60);
+                const secs = remainingSecs % 60;
+                qrTimerEl.textContent = `Time Left: ${mins < 10 ? '0'+mins : mins}:${secs < 10 ? '0'+secs : secs}`;
+                remainingSecs--;
+            }, 1000);
+        }
+
+        function stopQRTimer() {
+            if (qrCountdown) {
+                clearInterval(qrCountdown);
+                qrCountdown = null;
+            }
+        }
+
+        // show success overlay (full-screen) for 3 seconds then redirect to receipt
+        function showSuccessAndRedirect(methodLabel) {
+            // Persist order data
+            const orderId = 'ORD-' + Date.now() + '-' + Math.floor(Math.random() * 9000 + 1000);
+            const cartItems = readCart();
+            localStorage.setItem('lastOrderId', orderId);
+            localStorage.setItem('lastPaymentMethod', methodLabel || activeMethod || 'N/A');
+            localStorage.setItem('lastTotal', Number(totalAmount).toFixed(2));
+            localStorage.setItem('lastCart', JSON.stringify(cartItems));
+
+            // Also add to orderHistory for profile page
+            const now = new Date();
+            const dateStr = now.toLocaleDateString("en-GB");
+            const dayStr = now.toLocaleDateString("en-US", {
+                weekday: "long"
+            });
+            const timeStr = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
+
+            let foodName1 = "";
+            let foodPrice1 = 0;
+            let foodName2 = "";
+            let foodPrice2 = 0;
+            let reservation = "None";
+            let reservationPrice = 0;
+
+            cartItems.forEach((item, index) => {
+                if (index === 0 && item.name) {
+                    foodName1 = item.name;
+                    foodPrice1 = Number(item.price) || 0;
+                } else if (index === 1 && item.name) {
+                    foodName2 = item.name;
+                    foodPrice2 = Number(item.price) || 0;
+                } else if (item.type === "reservation" && item.name) {
+                    reservation = item.name;
+                    reservationPrice = Number(item.price) || 0;
+                }
+            });
+
+            const newOrder = {
+                orderId: orderId,
+                date: dateStr,
+                day: dayStr,
+                time: timeStr,
+                food1: foodName1,
+                price1: foodPrice1,
+                food2: foodName2,
+                price2: foodPrice2,
+                reservation: reservation,
+                reservationPrice: reservationPrice,
+                paymentMethod: methodLabel || activeMethod || 'N/A',
+                total: Number(totalAmount)
+            };
+
+            let orderHistory = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            orderHistory.unshift(newOrder);
+            localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
+
+            // show full-screen green tick (success.png)
+            successOverlay.style.display = 'flex';
+            stopQRTimer();
+
+            // 3 seconds then redirect
+            setTimeout(() => {
+                successOverlay.style.display = 'none';
+                window.location.href = 'receipt.html';
+            }, 3000);
+        }
+
+        // Attach actions for simulate buttons
+        qrDoneBtn.addEventListener('click', () => {
+            // For demo: accept payment if timer not expired
+            if (remainingSecs <= 0) {
+                alert('QR session expired. Click the UPI option again to restart.');
+                return;
+            }
+            showSuccessAndRedirect(activeMethod || 'UPI');
+        });
+
+        cardPayBtn.addEventListener('click', () => {
+            // basic validation (demo)
+            const name = document.getElementById('cardName').value.trim();
+            const number = document.getElementById('cardNumber').value.replace(/\s+/g, '');
+            const exp = document.getElementById('cardExp').value.trim();
+            const cvv = document.getElementById('cardCvv').value.trim();
+            if (!name || number.length < 12 || exp.length < 3 || (cvv.length < 3)) {
+                alert('Please fill valid card details (simulated).');
+                return;
+            }
+            showSuccessAndRedirect('Card');
+        });
+
+        bankPayBtn.addEventListener('click', () => {
+            const bank = bankSelect.value;
+            if (!bank) {
+                alert('Please select a bank.');
+                return;
+            }
+            showSuccessAndRedirect('Net Banking - ' + bank);
+        });
+
+        codConfirm.addEventListener('click', () => {
+            showSuccessAndRedirect('Cash on Delivery');
+        });
+
+        // On load show computed total in panel info
+        (function init() {
+            // If no cartTotal yet, set computed total to localStorage.cartTotal for receipt continuity
+            localStorage.setItem('cartTotal', Number(totalAmount).toFixed(2));
+            // Quick info block
+            info.classList.remove('hidden');
+            info.textContent = `Order total: ₹${Number(totalAmount).toFixed(2)} (read from cart/localStorage)`;
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receipt</title>
+
+  <style>
+    :root {
+      --brand: #0d2b6b;
+      --bg: #f4f6f3;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Poppins", Arial, sans-serif;
+      background: var(--bg);
+      color: #222;
+      padding: 28px;
+    }
+
+    .card {
+      max-width: 880px;
+      margin: 32px auto;
+      background: #fff;
+      padding: 26px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 25, 45, 0.06);
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      color: var(--brand);
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .meta {
+      text-align: right;
+      color: #666;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: left;
+    }
+
+    th {
+      color: #445;
+      font-size: 14px;
+    }
+
+    .totalRow td {
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 16px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #10388a;
+    }
+
+    .small {
+      color: #666;
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* PRINT-FRIENDLY STYLES */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      .card, .card * {
+        visibility: visible;
+      }
+
+      .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+
+      .btn-container {
+        display: none !important; /* Hide buttons when printing */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="head">
+      <h1>Order Receipt</h1>
+      <div class="meta">
+        <div>Order ID: <strong id="orderId">-</strong></div>
+        <div id="dateTime"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;">
+      <strong>Payment Method:</strong> <span id="paymentMethod">-</span>
+    </div>
+
+    <table id="itemsTable" aria-live="polite">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="center">Qty</th>
+          <th class="center">Price</th>
+          <th class="center">Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody id="itemsBody"></tbody>
+
+      <tfoot>
+        <tr class="totalRow">
+          <td colspan="3">Total</td>
+          <td class="center">₹<span id="totalAmount">0.00</span></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="small">Thank you for your purchase! Your order is being processed.</div>
+
+    <div class="btn-container">
+      <button class="btn" id="backHome">Back to Home</button>
+      <button class="btn" id="bookReservation">Book Reservation</button>
+      <button class="btn" id="printReceipt">Print Receipt</button>
+    </div>
+  </div>
+
+<script>
+  function parsePrice(val) {
+    if (val == null) return 0;
+    if (typeof val === "number") return val;
+    var cleaned = String(val).replace(/[^0-9.]/g, "");
+    var num = parseFloat(cleaned);
+    return isNaN(num) ? 0 : num;
+  }
+
+  var orderId = localStorage.getItem("lastOrderId") || "N/A";
+  var paymentMethod =
+    localStorage.getItem("lastPaymentMethod") ||
+    localStorage.getItem("paymentMethod") ||
+    "N/A";
+  var total =
+    localStorage.getItem("lastTotal") ||
+    localStorage.getItem("cartTotal") ||
+    "0.00";
+  var rawCart =
+    localStorage.getItem("lastCart") ||
+    localStorage.getItem("cart") ||
+    "[]";
+
+  document.getElementById("orderId").textContent = orderId;
+  document.getElementById("paymentMethod").textContent = paymentMethod;
+  document.getElementById("totalAmount").textContent =
+    Number(total).toFixed(2);
+
+  var dt = new Date();
+  document.getElementById("dateTime").textContent = dt.toLocaleString();
+
+  var items = [];
+  try {
+    items = JSON.parse(rawCart);
+  } catch (e) {
+    items = [];
+  }
+
+  var tbody = document.getElementById("itemsBody");
+  tbody.innerHTML = "";
+
+  if (!items || !items.length) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td colspan="4">No items available (empty cart).</td>';
+    tbody.appendChild(tr);
+  } else {
+    items.forEach(function (it) {
+      var name = it.name || it.itemName || "Item";
+      name = name.replace(/[\s₹$]*\d+(\.\d+)?$/, "").trim();
+
+      var qty = Number(it.quantity || it.qty || 1);
+      var price = parsePrice(it.price);
+      var subtotal = qty * price;
+
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + name + "</td>" +
+        '<td class="center">' + qty + "</td>" +
+        '<td class="center">₹' + price.toFixed(2) + "</td>" +
+        '<td class="center">₹' + subtotal.toFixed(2) + "</td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  var numericTotal = parsePrice(total);
+  localStorage.setItem("lastTotal", numericTotal.toFixed(2));
+
+  var cleanedCart = items.map(function (it) {
+    var name = it.name || it.itemName || "Item";
+    name = name.replace(/[\s₹$]*\d+(\.\d+)?$/, "").trim();
+
+    var qty = Number(it.quantity || it.qty || 1);
+    var price = parsePrice(it.price);
+
+    if (!price && (it.subtotal || it.amount)) {
+      price = parsePrice(it.subtotal ?? it.amount) / (qty || 1);
+    }
+
+    var subtotal = price * qty;
+
+    return {
+      name: name,
+      quantity: qty,
+      price: price,
+      subtotal: Number(subtotal.toFixed(2)),
+      amount: Number(subtotal.toFixed(2)),
+      type: "food"
+    };
+  });
+
+  localStorage.setItem("lastCart", JSON.stringify(cleanedCart));
+
+  document.getElementById("backHome").addEventListener("click", function () {
+    window.location.href = "menu.html";
+  });
+
+  document.getElementById("bookReservation").addEventListener("click", function () {
+    window.location.href = "reservation.html";
+  });
+
+  // 🔹 PRINT BUTTON
+  document.getElementById("printReceipt").addEventListener("click", function () {
+    window.print();
+  });
+</script>
+
+</body>
+</html>
+

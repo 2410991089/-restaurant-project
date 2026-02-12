@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa de Amore - Reservation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reservation.css">
+</head>
+
+<body>
+    <div id="reservationPage" class="page active">
+        <div class="container">
+            <header class="header">
+                <div class="logo">Casa de Amore</div>
+                <p class="subtitle">Reserve Your Table</p>
+            </header>
+
+            <div class="reservation-slideshow">
+                <div class="reservation-slide active"></div>
+                <div class="reservation-slide"></div>
+                <div class="reservation-slide"></div>
+
+                <div class="slideshow-indicators">
+                    <div class="indicator active" onclick="goToSlide(0)"></div>
+                    <div class="indicator" onclick="goToSlide(1)"></div>
+                    <div class="indicator" onclick="goToSlide(2)"></div>
+                </div>
+            </div>
+
+            <div class="reservation-form">
+                <h2 class="form-title">Table Reservation</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Select Date & Time</label>
+                    <div class="form-row">
+                        <input type="date" class="form-input" id="reservationDate" required>
+                        <select class="form-select" id="reservationTime" required>
+                            <option value="">Select Time</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="17:30">5:30 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="18:30">6:30 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Number of Guests</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="changeQuantity(-1)">-</button>
+                        <div class="qty-display" id="guestCount">2</div>
+                        <button class="qty-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Special Requests (Optional)</label>
+                    <input type="text" class="form-input" id="specialRequests" placeholder="Anniversary dinner, wheelchair access, etc.">
+                </div>
+
+                <button class="primary-btn" onclick="addToCart()">Add to Cart - ₹3,000</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartPage" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showReservation()">
+                ← Back to Reservation
+            </button>
+
+            <header class="header">
+                <div class="logo">Your Cart</div>
+            </header>
+
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Details</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Table Reservation</td>
+                        <td id="cartDetails">2 guests</td>
+                        <td>1</td>
+                        <td>₹3,000</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cart-total">
+                <div class="total-amount">Total: ₹3,000</div>
+                <button class="primary-btn" onclick="showCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutPage" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showCart()">
+                ← Back to Cart
+            </button>
+
+            <header class="header">
+                <div class="logo">Checkout</div>
+            </header>
+
+            <div class="checkout-form">
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="form-group">
+                        <div class="form-row">
+                            <div>
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-input" id="firstName" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-input" id="lastName" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-input" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="form-row">
+                            <div>
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-input" id="city" required>
+                            </div>
+                            <div>
+                                <label class="form-label">ZIP Code</label>
+                                <input type="text" class="form-input" id="zipCode" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Reservation & Payment</h3>
+                    <div class="form-group">
+                        <div class="form-row">
+                            <div>
+                                <label class="form-label">Reservation Date</label>
+                                <input type="date" class="form-input" id="checkoutDate" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Reservation Time</label>
+                                <select class="form-select" id="checkoutTime" required>
+                                    <option value="">Select Time</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="17:30">5:30 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="18:30">6:30 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="19:30">7:30 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="20:30">8:30 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Guests</label>
+                        <input type="number" class="form-input" id="checkoutGuests" value="2" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" value="credit_card" id="creditCard" required>
+                            <label for="creditCard">Credit/Debit Card</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" value="paypal" id="paypal">
+                            <label for="paypal">PayPal</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" value="cash" id="cash">
+                            <label for="cash">Pay at Restaurant</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="total-amount">Total Amount: ₹3,000</div>
+                    </div>
+                    <button class="primary-btn" onclick="placeOrder()">Confirm Reservation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="successPage" class="page">
+        <div class="container">
+            <div class="success-message">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">Reservation Confirmed!</h2>
+                <p class="success-text">
+                    Thank you for choosing Casa de Amore! Your table reservation has been successfully confirmed. We've sent a confirmation email with all the details to your provided email address.
+                </p>
+                <p class="success-text">
+                    We look forward to welcoming you for an unforgettable Italian dining experience.
+                </p>
+                <button class="primary-btn" onclick="showReservation()" style="max-width: 300px;">Make Another Reservation</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Let's set up our state variables. Start with the first slide and two guests.
+        let currentReservationSlide = 0;
+        let guestCount = 2;
+
+        // ---- SLIDESHOW LOGIC ----
+        // This makes the slideshow move automatically every 4 seconds
+        function nextReservationSlide() {
+            const slides = document.querySelectorAll('.reservation-slide');
+            const indicators = document.querySelectorAll('.indicator');
+
+            // Hide the current slide and its indicator
+            slides[currentReservationSlide].classList.remove('active');
+            indicators[currentReservationSlide].classList.remove('active');
+
+            // Move to the next slide (looping back to 0 if we hit the end)
+            currentReservationSlide = (currentReservationSlide + 1) % slides.length;
+
+            // Show the next slide and its indicator
+            slides[currentReservationSlide].classList.add('active');
+            indicators[currentReservationSlide].classList.add('active');
+        }
+
+        // Allows the user to click the dots and jump to a specific slide
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.reservation-slide');
+            const indicators = document.querySelectorAll('.indicator');
+
+            slides[currentReservationSlide].classList.remove('active');
+            indicators[currentReservationSlide].classList.remove('active');
+
+            currentReservationSlide = index;
+
+            slides[currentReservationSlide].classList.add('active');
+            indicators[currentReservationSlide].classList.add('active');
+        }
+
+        // Start the automatic slideshow timer
+        setInterval(nextReservationSlide, 4000);
+
+
+        // ---- PAGE NAVIGATION FUNCTIONS ----
+        // This is the "magic" that makes our one HTML page feel like a full website
+        function showReservation() {
+            hideAllPages();
+            document.getElementById('reservationPage').classList.add('active');
+            // A nice reset for the form so it feels fresh for a new reservation
+            document.getElementById('reservationDate').value = '';
+            document.getElementById('reservationTime').value = '';
+            document.getElementById('specialRequests').value = '';
+            guestCount = 2;
+            document.getElementById('guestCount').textContent = guestCount;
+        }
+
+        function showCart() {
+            hideAllPages();
+            document.getElementById('cartPage').classList.add('active');
+        }
+
+        function showCheckout() {
+            hideAllPages();
+            document.getElementById('checkoutPage').classList.add('active');
+            // Copy the reservation details from the first page over to the checkout form
+            copyReservationDetails();
+        }
+
+        function showSuccess() {
+            hideAllPages();
+            document.getElementById('successPage').classList.add('active');
+        }
+
+        // Our helper function to hide all "pages" so we can show just one
+        function hideAllPages() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+        }
+
+
+        // ---- FORM LOGIC ----
+        // Handles the +/- buttons for the guest count
+        function changeQuantity(change) {
+            guestCount += change;
+            if (guestCount < 1) guestCount = 1;
+            if (guestCount > 20) guestCount = 20;
+            document.getElementById('guestCount').textContent = guestCount;
+        }
+
+        // The core function for adding the reservation to the cart
+        function addToCart() {
+            const date = document.getElementById('reservationDate').value;
+            const time = document.getElementById('reservationTime').value;
+            const requests = document.getElementById('specialRequests').value;
+
+            // Simple validation to make sure the user picked a date and time
+            if (!date || !time) {
+                alert('Oops! Please select both a date and time to continue.');
+                return;
+            }
+
+            // Put all the details together in a nice, readable string for the cart table
+            let cartDetails = ${guestCount} guests;
+            if (requests && requests.trim() !== '') {
+                cartDetails += ` • ${requests}`;
+            }
+            cartDetails += ` • ${formatDate(date)} at ${formatTime(time)}`;
+            document.getElementById('cartDetails').textContent = cartDetails;
+
+            // Now, let's show the cart page
+            showCart();
+        }
+
+        // Copies the reservation info over to the checkout form
+        function copyReservationDetails() {
+            const date = document.getElementById('reservationDate').value;
+            const time = document.getElementById('reservationTime').value;
+
+            if (date) document.getElementById('checkoutDate').value = date;
+            if (time) document.getElementById('checkoutTime').value = time;
+            document.getElementById('checkoutGuests').value = guestCount;
+        }
+
+        // This is where we "place the order" (simulated, of course!)
+        function placeOrder() {
+            // First, let's do a quick check to make sure all required fields are filled out
+            const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'zipCode', 'checkoutDate', 'checkoutTime'];
+            let isValid = true;
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#dc3545';
+                } else {
+                    field.style.borderColor = '#e9ecef';
+                }
+            });
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked');
+            if (!paymentMethod) {
+                isValid = false;
+                alert('Almost there! Please select a payment method.');
+                return;
+            }
+
+            if (!isValid) {
+                alert('Hold on! Please fill in all the required fields.');
+                return;
+            }
+
+            // If we're good to go, let's simulate a payment/processing delay
+            const button = document.querySelector('.primary-btn');
+            button.textContent = 'Processing...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                // Ta-da! The reservation is complete.
+                showSuccess();
+                // Reset the button state so it's ready for another reservation
+                button.textContent = 'Confirm Reservation';
+                button.disabled = false;
+            }, 2000);
+        }
+
+
+        // ---- UTILITY FUNCTIONS ----
+        // Nicely formats the date string for the cart
+        function formatDate(dateString) {
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Nicely formats the time string for the cart
+        function formatTime(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const hour12 = hour % 12 || 12;
+            return ${hour12}:${minutes} ${ampm};
+        }
+
+        // A simple function to make sure the user can't select a date in the past
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const reservationDate = document.getElementById('reservationDate');
+            const checkoutDate = document.getElementById('checkoutDate');
+
+            if (reservationDate) {
+                reservationDate.setAttribute('min', today);
+            }
+            if (checkoutDate) {
+                checkoutDate.setAttribute('min', today);
+            }
+        });
+    </script>
+</body>
+
+</html>

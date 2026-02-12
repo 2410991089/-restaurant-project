@@ -1,0 +1,234 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f0;
+    margin: 0;
+    padding: 20px;
+    padding-top: 90px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.slideshow {
+    flex: 1;
+    height: 85vh;
+    position: relative;
+    overflow: hidden;
+    min-width: 280px;
+}
+
+.slideshow-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: fade-in-out 15s infinite;
+}
+
+.slideshow-image:nth-child(1) {
+    background-image: url('public/pizza1.jpg');
+    animation-delay: 0s;
+}
+
+.slideshow-image:nth-child(2) {
+    background-image: url('public/pizza2.jpg');
+    animation-delay: 5s;
+}
+
+.slideshow-image:nth-child(3) {
+    background-image: url('public/pizza3.jpg');
+    animation-delay: 10s;
+}
+
+.slideshow-image:nth-child(4) {
+    background-image: url('public/pizza4.jpg');
+    animation-delay: 15s;
+}
+
+@keyframes fade-in-out {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    10%,
+    40% {
+        opacity: 1;
+    }
+
+    60%,
+    90% {
+        opacity: 0;
+    }
+}
+
+.menu {
+    flex: 1;
+    padding: 20px;
+    background: #fffef9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    max-height: 600px;
+}
+
+.menu h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #0d2b6b;
+}
+
+.menu-list {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    min-width: 110px;
+    padding: 22px 25px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.35s;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+    padding-right: 160px;
+}
+
+.menu-item:hover {
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid #0d2b6b;
+}
+
+.menu-item b {
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    text-transform: capitalize;
+    margin: 0 0 8px;
+    color: #1a1a1a;
+}
+
+.menu-desc {
+    margin: 0;
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.menu-price {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    transition: background 0.3s;
+}
+
+.menu-item:hover .menu-price {
+    background: #c2dcf5;
+}
+
+.add-to-cart {
+    padding: 10px 16px;
+    background-color: #c2dcf5;
+    color: #0d2b6b;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: .1s, background .2s;
+    position: absolute;
+    top: 40px;
+    right: 20px;
+}
+
+.add-to-cart:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+/* Top bar */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fffef9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 10px 14px;
+}
+
+.back-btn {
+    background: #e7edf7;
+    color: #0d2b6b;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.back-btn:hover {
+    background: #d5e2f6;
+}
+
+.cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    position: relative;
+    background: #0d2b6b;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.cart-btn:hover {
+    background: #10388a;
+}
+
+.badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #007bff;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: 500;
+}
+
+@media (max-width: 830px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .slideshow {
+        height: 250px;
+        min-width: 100%;
+    }
+}

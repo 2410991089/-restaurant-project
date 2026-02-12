@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizza from Wood Fired Oven</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Swiper CSS (left slideshow) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* ---------- Base Layout ---------- */
+    :root {
+      --accent: #0A2A59;
+      /* warm orange */
+      --ink: #2c3e50;
+      /* dark text */
+      --paper: #fffaf4;
+      /* menu paper */
+      --bg: #fdfaf6;
+      /* page background */
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      color: #333;
+      background: var(--bg);
+      display: flex;
+      height: 87vh;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      /* height: 100%; */
+    }
+
+    .slideshow {
+      flex: 1;
+      height: 87vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slideshow-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: fade-in-out 15s infinite;
+    }
+
+    .slideshow-image:nth-child(1) {
+      background-image: url(public/pizza1.jpg);
+      animation-delay: 0s;
+    }
+
+    .slideshow-image:nth-child(2) {
+      background-image: url(public/pizza2.jpg);
+      animation-delay: 5s;
+    }
+
+    .slideshow-image:nth-child(3) {
+      background-image: url(public/pizza4.jpg);
+      animation-delay: 10s;
+    }
+
+    .slideshow-image:nth-child(4) {
+      background-image: url(public/pizza7.jpg);
+      animation-delay: 15s;
+    }
+
+    @keyframes fade-in-out {
+      0% {
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      75% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+
+    /* ---------- Right: Menu ---------- */
+    .menu-section {
+      width: 55%;
+      height: 87vh;
+      overflow: auto;
+      background: var(--paper);
+      padding: 48px 0px 60px;
+      /* border-left: 6px solid var(--accent); */
+    }
+
+    .menu-title {
+      text-align: center;
+      font-size: 2.2rem;
+      letter-spacing: .06em;
+      color: var(--accent);
+      margin: 0 0 26px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Centered, print-like rows */
+    .menu-block {
+      /* text-align: center; */
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      padding: 22px 25px;
+      margin-bottom: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s ease-in-out;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.04);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border: 1px solid #0A2A59;
+    }
+
+    .menu-item h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      text-transform: capitalize;
+      margin: 0 0 8px;
+      color: #1a1a1a;
+    }
+
+    .menu-item p {
+      margin: 0;
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Price as pill badge */
+    .price {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      transition: background 0.3s;
+    }
+
+    .menu-item:hover .price {
+      background: #c2dcf5;
+    }
+
+    /* Add-ons callout */
+    .addons-box {
+      max-width: 760px;
+      margin: 28px auto 10px;
+      padding: 18px 18px 14px;
+      background: #fff;
+      border: 1px solid #e6e1d7;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .04);
+    }
+
+    .addons-box h3 {
+      margin: 0 0 8px;
+      color: #b03a2e;
+      font-size: 1rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .addons-box p {
+      margin: 0;
+      font-size: .92rem;
+      color: #545454;
+      line-height: 1.5;
+    }
+
+    .addons-price {
+      margin-top: 8px;
+      color: #1f8a4c;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #6d6d6d;
+      font-style: italic;
+      margin: 18px 0 6px;
+      font-size: .95rem;
+    }
+
+    .add-to-cart {
+      padding: 10px 16px;
+      background-color: #c2dcf5;
+      color: #0d2b6b;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.1s ease, opacity 0.2s ease, background-color 0.2s ease;
+      position: absolute;
+      top: 60px;
+      /* below price pill */
+      right: 20px;
+    }
+
+    .add-to-cart:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    /* reserve space on the right for price/button so text doesn't hide */
+    .menu-item {
+      padding-right: 160px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffef9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px;
+    }
+
+    /* offset content below fixed topbar */
+    body {
+      padding-top: 76px;
+    }
+
+    .back-btn {
+      background: #e7edf7;
+      color: #0d2b6b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .back-btn:hover {
+      background: #d5e2f6;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+      background: #0d2b6b;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .cart-btn:hover {
+      background: #10388a;
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background-color: #007bff;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-weight: 500;
+    }
+    .menu-item {
+      padding-right: 160px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <button class="back-btn" id="backBtn" type="button" onclick="window.location.href='menu.html'">← Back</button>
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping" ></i><span id="cartCount" class="badge">0</span></a>
+  </div>
+  <div class="container">
+
+    <!-- LEFT: Slideshow (same structure/settings you had) -->
+    <div class="slideshow">
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+    </div>
+
+    <!-- RIGHT: Menu -->
+    <section class="menu-section">
+      <h2 class="menu-title">Pizza from Wood Fired Oven</h2>
+
+      <div class="menu-block">
+
+        <!-- first set -->
+        <div class="menu-item">
+          <h3>Margarita</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, oregano (our all-time basic & never goes out pizza!)</p>
+          <div class="price">₹620</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Super Cheesy Margarita</h3>
+          <p>Fresh tomato sauce with double fresh mozzarella</p>
+          <div class="price">₹670</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Manali Chilly</h3>
+          <p>Fresh tomato sauce, fresh mozzarella & sliced green chilli</p>
+          <div class="price">₹650</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Bang Bang Barcelona <small>(Signature)</small></h3>
+          <p>Fresh tomato sauce, fresh mozzarella, aubergine purée with red chilli & spicy mushrooms</p>
+          <div class="price">₹720</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Indie Vibe</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, vegetarian minced beans & onion</p>
+          <div class="price">₹740</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Piri Piri Paneer</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, paneer, capsicum, onion, watercress & piri piri spice</p>
+          <div class="price">₹740</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Hawaiana</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, pineapple, onion, corn & chicken</p>
+          <div class="price">₹740</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Casa Bella Vista</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, pickled eggplant, onion & jalapeños</p>
+          <div class="price">₹740</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+        
+        <div class="menu-item">
+          <h3>A La Pesto</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, pesto, potato, rocket leaves & balsamic dressing</p>
+          <div class="price">₹740</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <!-- second set from your new image -->
+        <div class="menu-item">
+          <h3>Bull Fighter</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, green chilli, crispy onions, mushrooms & fried tomatoes</p>
+          <div class="price">₹740</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Capers</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, capers, pickled eggplant, Kalamata olives, garlic & fresh parsley</p>
+          <div class="price">₹780</div>          
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Farmhouse <small>(Signature)</small></h3>
+          <p>Fresh tomato sauce, fresh mozzarella, mushrooms, onion, pickled eggplant, capsicum, jalapeños & garlic</p>
+          <div class="price">₹790</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Sundance</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, sundried tomatoes, black olives, mushrooms & capers</p>
+          <div class="price">₹790</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>The Trufflelina</h3>
+          <p>Fresh tomato sauce, fresh mozzarella, mushrooms, pine nuts, walnuts, parmesan & truffle</p>
+          <div class="price">₹840</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Popeye</h3>
+          <p>White sauce, fresh mozzarella, cream cheese, spinach, mushrooms & garlic</p>
+          <div class="price">₹780</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <div class="menu-item">
+          <h3>Italiana Bianca</h3>
+          <p>Walnut cream, fresh mozzarella, ricotta, parmesan, rocket, caramelised onions topped with salad</p>
+          <div class="price">₹840</div>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </div>
+
+        <!-- Add-ons -->
+        <div class="addons-box">
+          <h3>ADD ONS FOR PIZZA & PASTA</h3>
+          <p>
+            Broccoli, Eggplant, Onion, Capsicum, Spinach, Garlic, Sweet corn, Pineapple, Zucchini, Fried tomatoes,
+            Mozzarella, Feta cheese, Blue cheese, Jalapeno, Capers, Black olives, Sundried tomatoes, Kalamata olives,
+            Mushrooms, Dry Chilli, Baby Corn, Red & Yellow Pepper, Truffle, Prawns, Veg. Keema
+          </p>
+          <div class="addons-price">₹70</div>
+        </div>
+
+        <div class="footer-note">*For better taste, eat it with your hands*</div>
+      </div>
+    </section>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const CART_KEY = "cart";
+      const countEl = document.getElementById("cartCount");
+      const backBtn = document.getElementById("backBtn");
+
+      function loadCart() {
+        try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; }
+      }
+      function saveCart(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); }
+      function updateCartCount() {
+        if (!countEl) return;
+        const items = loadCart();
+        const total = items.reduce((s, i) => s + (parseInt(i.quantity || 1, 10) || 1), 0);
+        countEl.textContent = String(total);
+      }
+
+      const buttons = document.querySelectorAll(".menu-item .add-to-cart");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".menu-item");
+          const name = item.querySelector("h3")?.textContent.trim() || "Item";
+          const price = item.querySelector(".price")?.textContent.trim() || "";
+
+          const cart = loadCart();
+          const existing = cart.find(i => i.name === name && i.price === price);
+
+          if (existing) existing.quantity = (parseInt(existing.quantity || 1, 10) + 1);
+          else cart.push({ name, price, quantity: 1, addedAt: Date.now() });
+
+          saveCart(cart);
+
+          const original = btn.textContent;
+          btn.textContent = "Added ✓";
+
+          updateCartCount();
+        });
+      });
+
+      updateCartCount();
+    });
+
+  </script>
+</body>
+
+</html>

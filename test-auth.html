@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth Debug Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      background: #113f67;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #0d2f50;
+    }
+    .output {
+      background: #f9f9f9;
+      padding: 10px;
+      margin-top: 10px;
+      border-left: 4px solid #113f67;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Auth Debug Test</h1>
+    
+    <h2>Current localStorage Data:</h2>
+    <button onclick="checkStorage()">Check localStorage</button>
+    <div id="storageOutput" class="output">Click "Check localStorage" to see what's saved</div>
+    
+    <h2>Test Steps:</h2>
+    <ol>
+      <li>Click "Clear All Data" to start fresh</li>
+      <li>Click "Simulate Signup" to save test user</li>
+      <li>Click "Check localStorage" to verify data was saved</li>
+      <li>Click "Simulate Login" to test login flow</li>
+    </ol>
+    
+    <button onclick="clearAll()">Clear All Data</button>
+    <button onclick="simulateSignup()">Simulate Signup</button>
+    <button onclick="simulateLogin()">Simulate Login</button>
+    
+    <h2>Test Output:</h2>
+    <div id="output" class="output">Waiting for action...</div>
+  </div>
+
+  <script>
+    function checkStorage() {
+      const userData = JSON.parse(localStorage.getItem("userData")) || null;
+      const isLoggedIn = localStorage.getItem("isLoggedIn");
+      
+      let output = "=== Current Storage State ===\n\n";
+      output += "userData: " + JSON.stringify(userData, null, 2) + "\n\n";
+      output += "isLoggedIn: " + isLoggedIn + "\n";
+      
+      document.getElementById("storageOutput").textContent = output;
+    }
+
+    function clearAll() {
+      localStorage.removeItem("userData");
+      localStorage.removeItem("isLoggedIn");
+      document.getElementById("output").textContent = "✓ All localStorage data cleared!";
+      checkStorage();
+    }
+
+    function simulateSignup() {
+      const userData = {
+        fullName: "Test User",
+        email: "test@example.com",
+        contact: "9876543210",
+        address: "Test Address",
+        password: "password123"
+      };
+      
+      localStorage.setItem("userData", JSON.stringify(userData));
+      localStorage.setItem("isLoggedIn", "true");
+      
+      document.getElementById("output").textContent = "✓ Signup simulated!\n\nSaved userData:\n" + JSON.stringify(userData, null, 2);
+      checkStorage();
+    }
+
+    function simulateLogin() {
+      const email = "test@example.com";
+      const password = "password123";
+      
+      const storedUserData = JSON.parse(localStorage.getItem("userData")) || null;
+      
+      let output = "=== Login Attempt ===\n\n";
+      output += "Email entered: " + email + "\n";
+      output += "Password entered: " + password + "\n\n";
+      
+      if (!storedUserData) {
+        output += "❌ No account found. Please signup first.";
+        document.getElementById("output").textContent = output;
+        return;
+      }
+      
+      if (storedUserData.email !== email) {
+        output += "❌ No account registered with this email. Please signup first or use the registered email.";
+        document.getElementById("output").textContent = output;
+        return;
+      }
+      
+      if (storedUserData.password !== password) {
+        output += "❌ Incorrect password. Please try again.";
+        document.getElementById("output").textContent = output;
+        return;
+      }
+      
+      output += "✓ Login successful!\n";
+      output += "Stored userData: " + JSON.stringify(storedUserData, null, 2);
+      document.getElementById("output").textContent = output;
+    }
+
+    // Check storage on page load
+    window.addEventListener("load", checkStorage);
+  </script>
+</body>
+</html>

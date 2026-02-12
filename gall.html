@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="gallery.css">
+<title>Gallery - Casa de Amore</title>
+<link rel="icon" type="image/png" href="white.png" >
+</head>
+<body>
+
+<div class="hero reveal" data-reveal="down">
+  <div class="menu"><a href="menu.html" style="text-decoration: none;color: white;">☰ Menu</a></div>
+  <div class="logo" style="top:20px;">Casa de Amore <span>ESTD. 2025</span></div>
+  <h1>GALLERY</h1>
+</div>
+
+<nav class="reveal" data-reveal="down">
+  <div style="font-size: 25px;"><a href="topic.html" style="text-decoration: none;color: white;">☰ Menu</a></div>
+  <div style="font-family: 'Brush Script MT', cursive;font-size: 42px;">Casa de Amore</div>
+  <div></div>
+</nav>
+
+<section class="gallery reveal" data-reveal="up" >
+  <h1 style="font-size: 35px; font-weight: 900;">AMBIENCE</h1>
+  <div class="div1">
+    <img src="gallery1.jpg" alt="">
+    <img src="gallery2.jpg" alt="">
+    <img src="gallery3.jpg" alt="">
+  </div>
+  <div class="div2">
+    <img src="gallery4.jpg" alt="">
+    <img src="gallery5.jpg" alt="">
+    <img src="gallery6.jpg" alt="">
+  </div>
+</section>
+
+<section class="gallery reveal" data-reveal="up">
+  <h1 style="font-size: 35px; font-weight: 900;">NIGHTLIFE</h1>
+  <div class="div1">
+    <img src="gall1.jpg" alt="">
+    <img src="gall2.jpg" alt="">
+    <img src="gall3.jpg" alt="">
+  </div>
+  <div class="div2">
+    <img src="gall4.jpg" alt="">
+    <img src="gall5.jpg" alt="">
+    <img src="gall6.jpg" alt="">
+  </div>
+</section>
+
+<section class="gallery reveal" data-reveal="up">
+  <h1 style="font-size: 35px; font-weight: 900;">DATE NIGHTS</h1>
+  <div class="div1">
+    <img src="da1.jpg" alt="" style="height: 570px;">
+    <img src="da2.jpg" alt="" style="height: 570px;">
+    <img src="da3.jpg" alt="" style="height: 570px;">
+  </div>
+  <div class="div2">
+    <img src="da4.jpg" alt="" style="height: 570px;">
+    <img src="da5.jpg" alt="" style="height: 570px;">
+    <img src="da6.jpg" alt="" style="height: 570px;">
+  </div>
+</section>
+
+<section class="gallery reveal" data-reveal="up">
+  <h1 style="font-size: 35px; font-weight: 900;">CUISINE</h1>
+  <div class="div1">
+    <img src="food1.jpg" alt="" style="height: 570px;">
+    <img src="food3.jpg" alt="" style="height: 570px;">
+    <img src="food2.jpg" alt="" style="height: 570px;">
+  </div>
+  <div class="div2">
+    <img src="food4.jpg" alt="" style="height: 570px;">
+    <img src="food5.jpg" alt="" style="height: 570px;">
+    <img src="food6.jpg" alt="" style="height: 570px;">
+  </div>
+</section>
+<footer class="footer reveal" data-reveal="up">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="blue.png" alt="Casa de Amore Logo">
+    </div>
+    <div class="footer-menu">
+      <h3>QUICK LINKS</h3>
+      <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="food.html">Menu</a></li>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="gall.html">Gallery</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
+          <li><a href="upcomingevent.html">Upcoming Events</a></li>
+        </ul>
+    </div>
+    <div class="footer-social"><br>
+      <h3>Follow Us</h3><br><br>
+      <a href="#">Facebook</a> | <a href="#">Instagram</a><br><br><br><br><br>
+      <h3>We Accept</h3><br><br>
+      <div class="cards">
+        <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+        <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+        <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+        <img src="https://img.icons8.com/color/48/000000/discover.png" alt="Discover">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".gallery img").forEach(img => {
+    img.addEventListener("mousemove", e => {
+      const bounds = img.getBoundingClientRect();
+      const xPos = e.clientX - bounds.left;
+      const center = bounds.width / 2;
+      const rotateY = ((xPos - center) / center) * 10;
+      img.style.transition = "none"; 
+      img.style.transform = `perspective(800px) rotateY(${rotateY}deg) translateY(-10px) scale(1.05)`;
+    });
+    img.addEventListener("mouseleave", () => {
+      img.style.transition = "transform 0.15s ease-out";
+      img.style.transform = "scale(1)";
+    });
+  });
+  const nav = document.querySelector("nav");
+  const hero = document.querySelector(".hero");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY >= hero.offsetHeight) {
+      nav.classList.add("fixed");
+    } else {
+      nav.classList.remove("fixed");
+    }
+  });
+  const reveals = document.querySelectorAll(".reveal");
+  function revealOnScroll() {
+    const triggerPoint = window.innerHeight * 0.85;
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < triggerPoint) {
+        el.classList.add("active");
+      }
+    });
+  }
+  window.addEventListener("scroll", revealOnScroll);
+  window.addEventListener("load", revealOnScroll);
+</script>
+</body>
+</html>

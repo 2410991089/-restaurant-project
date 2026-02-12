@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu - Casa De Amore</title>
+  <link rel="icon" type="image/png" href="white.png" >
+  <!-- <link rel="stylesheet" href="Menu.css"> -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Playfair+Display:ital@1&display=swap"
+    rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #d6e9fb;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 300px;
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    /* Dark overlay for better text visibility */
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 30px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #0A2A66, #1E3A8A);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      margin-top: 12px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #1E3A8A, #0B2C7A);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+
+
+    main {
+      padding: 40px 60px 80px;
+    }
+
+    h2 {
+      font-weight: 600;
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #0A2A66;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 18px;
+      margin: 20px 0 12px 0;
+      color: #0A2A66;
+    }
+
+    p.subtitle {
+      font-weight: 300;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0B2C7A;
+    }
+
+     .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #1E3A8A;
+    } 
+
+     .container {
+      width: 100%;
+      margin: auto;
+      text-align: center;
+      padding: 50px 50px;
+    } 
+
+     .section-subheading {
+      font-size: 18px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    } 
+
+
+    /* --- NEW SECTION STYLES --- */
+    .info-box {
+      text-align: left;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+    } */
+
+    .info-box h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0A2A66;
+    }
+
+    .info-box p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #0A2A66cc;
+    }
+
+    /* Swiper slides */
+    .trading-slide {
+      width: 250px;
+      height: 400px;
+
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      /* width: 250px; */
+    }
+
+    .trading-slide-img img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .trading-slide-content {
+      padding: 15px;
+    }
+
+    .food-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1E3A8A;
+    }
+
+    .food-name {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .food-rating {
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* Swiper navigation buttons */
+    .slider-arrow {
+      color: #1E3A8A;
+      font-size: 30px;
+    }
+
+
+
+    .swiper-pagination-bullet {
+      background: #1E3A8A;
+    }
+
+    .trading-slider {
+      position: relative;
+      /* important! */
+      padding-bottom: 40px;
+      /* add space for pagination */
+    }
+
+    .swiper-pagination {
+      position: absolute;
+      bottom: 10px;
+      /* adjust */
+      left: 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .featured-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .featured-box img {
+      width: 250px;
+      border-radius: 15px;
+    }
+
+    .featured-text {
+      max-width: 500px;
+    }
+
+    .featured-text h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .featured-text p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1F2A44;
+    }
+
+    .menu-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #1E3A8A;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: 0.3s;
+    }
+
+    .menu-btn:hover {
+      background: #0B2C7A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+    /* Container */
+    .pizza-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #F0F4F8, #FFFFFF);
+      border-radius: 20px;
+      padding: 15px;
+      max-width: 1000px;
+      margin: 50px auto;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      height: 370px;
+
+    }
+
+    /* Left side image */
+    .pizza-left img {
+      width: 320px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease-in-out;
+    }
+
+    .pizza-left img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Right side text */
+    .pizza-right {
+      flex: 1;
+      margin-left: 40px;
+    }
+
+    .pizza-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 34px;
+      color: #1E3A8A;
+      margin-bottom: 15px;
+    }
+
+    .pizza-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: #334155;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .pizza-highlights {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .pizza-highlights li {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      margin: 6px 0;
+      color: #1F2937;
+    }
+
+    /* Button */
+    .pizza-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #0A2A66, #1E3A8A);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0px 6px 15px rgba(30, 58, 138, 0.3);
+    }
+
+    .pizza-btn:hover {
+      background: #0B2C7A;
+      transform: translateY(-3px);
+    }
+
+    /* Pasta Card Container */
+    .pasta-card {
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background:#f5f9ff;
+      border-radius: 20px;
+      padding: 15px;
+      max-width: 1000px;
+      margin: 50px auto;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      height: 370px;
+    }
+
+    .pasta-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Left Side (Text) */
+    .pasta-left {
+      flex: 1;
+      padding-right: 30px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .pasta-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: #1E3A8A;
+      margin-bottom: 15px;
+
+    }
+
+    .pasta-desc {
+      font-size: 1rem;
+      color: #334155;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .pasta-highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px;
+    }
+
+    .pasta-highlights li {
+      font-size: 1rem;
+      color: #1F2937;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Explore Button */
+    .pasta-btn {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin-bottom: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .pasta-btn:hover {
+      background: #0B2C7A;
+      transform: translateY(-2px);
+    }
+
+    /* Right Side (Image) */
+    .pasta-right {
+      flex: 1;
+      text-align: right;
+    }
+
+    .pasta-right img {
+      max-width: 400px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .pasta-card:hover .pasta-right img {
+      transform: scale(1.05);
+    }
+
+    .testimonial-section {
+      text-align: center;
+      padding: 5px 5px;
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .testimonial-section h2 {
+      color: #1E3A8A;
+      margin-bottom: 1px;
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin-top: 0px;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .slider {
+      display: flex;
+      overflow: hidden;
+      scroll-behavior: smooth;
+      padding: 35px 0;
+      margin-top: 5px;
+    }
+
+    .slider-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      /* <-- keeps arrows vertically aligned with slider */
+    }
+
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      margin: 0 20px;
+      min-width: 280px;
+      max-width: 280px;
+      text-align: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 3px solid #fff;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #1F2937;
+    }
+
+
+    .card span {
+      font-size: 12px;
+      color: #64748B;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+
+    .stars {
+      color: #1E3A8A;
+      font-size: 16px;
+    }
+
+
+    .arrow {
+      background: rgba(10, 42, 102, 0.9);
+      /* red/pink background like your screenshot */
+      border-radius: 50%;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      user-select: none;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      /* stay above cards */
+    }
+
+    .arrow.left {
+      left: -5px;
+      /* move to the left */
+    }
+
+    .arrow.right {
+      right: 3px;
+      /* move to the right */
+    }
+
+
+    @media (max-width: 768px) {
+      .slider {
+        justify-content: center;
+      }
+
+      .card {
+        margin: 0 5px;
+      }
+    }
+
+    .pasta-heading {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: #1E3A8A;
+      margin-bottom: 25px;
+    }
+
+    .footer {
+      background: #fff;
+      padding: 20px 60px;
+      border-top: 2px solid #eee;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: left;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo img {
+      max-width: 250px;
+      margin-left: 100px;
+      margin-right: 150px;
+    }
+
+    .footer-menu h3,
+    .footer-social h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .footer-menu ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-menu ul li {
+      margin: 6px 0;
+    }
+
+    .footer-menu ul li a {
+      text-decoration: none;
+      color: #0A2A66;
+      transition: .3s;
+    }
+
+    .footer-menu ul li a:hover {
+      color: #0B2C7A;
+    }
+
+    .footer-social {
+      margin-left: 200px;
+    }
+
+    .footer-social a {
+      text-decoration: none;
+      color: #0A2A66;
+      margin-right: 10px;
+    }
+
+    .footer-social a:hover {
+      color: #0B2C7A;
+    }
+
+    .cards img {
+      height: 35px;
+      margin: 5px;
+    }
+
+    @media (max-width:1024px) {
+      .about-section {
+        margin: 0 40px;
+      }
+
+      .contact-section {
+        flex-direction: column;
+        gap: 28px;
+        padding: 60px 24px;
+      }
+
+      .contact-image {
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .contact-text {
+        margin-right: 0;
+        text-align: center;
+      }
+
+      .gallery img {
+        width: 280px;
+        margin: 16px;
+      }
+
+      .footer-logo img {
+        margin: 0 40px 20px 0;
+      }
+
+      .footer-social {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>IT'S TIME TO ENJOY<br>THE FINER THINGS IN LIFE.</h1>
+      <p>Craving some delicious food? Whether you're in the mood for a juicy steak, seafood, or pasta – we have it all.
+      </p>
+    </div>
+  </section>
+
+  <h2 class="pasta-heading" style="color: #0B2C7A;">Pasta Lovers’ Choice</h2>
+  <div class="pasta-card">
+    <div class="pasta-left">
+      <h2 class="pasta-title">Authentic Italian Pastas</h2>
+      <p class="pasta-desc">
+        Savor the rich flavors of Italy with our handcrafted pasta dishes, made fresh with authentic sauces, herbs, and
+        a touch of love.
+      </p>
+
+      </p>
+
+      <ul class="pasta-highlights">
+        <li>✔ Classic Alfredo & creamy Carbonara</li>
+        <li>✔ Fresh herbs & homemade sauces</li>
+        <li>✔ Perfectly cooked al dente pasta</li>
+        <li>✔ Topped with premium Parmesan</li>
+      </ul>
+
+      <a href="pasta.html" class="pasta-btn">Explore Menu</a>
+    </div>
+    <div class="pasta-right">
+      <img src="pasta card.jpg" alt="Pizza">
+    </div>
+  </div>
+
+
+  <section>
+    <h2 style="color: #0B2C7A;">Chef’s Specials</h2>
+    <p class="subtitle">“Crafted with Love ❤ – Authentic Italian Starters, Fresh Salads, Handmade Pizzas & Sweet
+      Endings.”</p>
+    <section id="tranding">
+      <div class="container">
+        <div class="swiper trading-slider">
+          <div class="swiper-wrapper">
+
+            <!-- Slide 1 -->
+            <div class="swiper-slide trading-slide">
+              <div class="trading-slide-img">
+                <img src="starter.jpg" alt="Starters">
+              </div>
+              <div class="trading-slide-content">
+                <!-- <h1 class="food-price">₹150</h1> -->
+                <h2 class="food-name">STARTERS</h2>
+                <!-- <h3 class="food-rating">4.5 ⭐⭐⭐⭐</h3> -->
+                <a href="starters.html" class="btn">View More</a>
+
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide trading-slide">
+              <div class="trading-slide-img">
+                <img src="salad-2.jpg" alt="salads">
+              </div>
+              <div class="trading-slide-content">
+                <!-- <h1 class="food-price">₹200</h1> -->
+                <h2 class="food-name">SALAD</h2>
+                <!-- <h3 class="food-rating">4.8 ⭐⭐⭐⭐⭐</h3> -->
+
+                <a href="salads.html" class="btn">View More</a>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide trading-slide">
+              <div class="trading-slide-img">
+                <img src="soup.jpg" alt="Soup">
+              </div>
+              <div class="trading-slide-content">
+                <!-- <h1 class="food-price">₹180</h1> -->
+                <h2 class="food-name">SOUPS</h2>
+                <!-- <h3 class="food-rating">4.6 ⭐⭐⭐⭐</h3> -->
+
+                <a href="soups.html" class="btn">View More</a>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="swiper-slide trading-slide">
+              <div class="trading-slide-img">
+                <img src="main course.jpg" alt="main course">
+              </div>
+              <div class="trading-slide-content">
+                <!-- <h1 class="food-price">₹160</h1> -->
+                <h2 class="food-name">MAIN COURSE</h2>
+                <!-- <h3 class="food-rating">4.7 ⭐⭐⭐⭐⭐</h3> -->
+                <a href="main_course.html" class="btn">View More</a>
+              </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="swiper-slide trading-slide">
+              <div class="trading-slide-img">
+                <img src="dessert.jpg" alt="Chocolate">
+              </div>
+              <div class="trading-slide-content">
+                <h2 class="food-name">DESSERTS</h2>
+                <!-- <h3 class="food-rating">4.9 ⭐⭐⭐⭐⭐</h3> -->
+                <a href="desserts.html" class="btn">View More</a>
+
+              </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="swiper-slide trading-slide">
+              <div class="trading-slide-img">
+                <img src="drink.jpg" alt="Banana Shake">
+              </div>
+              <div class="trading-slide-content">
+                <!-- <h1 class="food-price">₹140</h1> -->
+                <h2 class="food-name">DRINKS</h2>
+                <!-- <h3 class="food-rating">4.3 ⭐⭐⭐⭐</h3> -->
+                <a href="drinks.html" class="btn">View More</a>
+              </div>
+            </div>
+
+            <!-- Controls -->
+
+          </div>
+
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      var swiper = new Swiper(".trading-slider", {
+
+        effect: "coverflow",
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: "3",
+        loop: true,
+        coverflowEffect: {
+          rotate: 30,
+          stretch: 0,
+          depth: 200,
+          modifier: 1,
+          slideShadows: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        autoplay: {
+          delay: 2500,
+          disableOnInteraction: false,
+        },
+      });
+    </script>
+
+
+
+
+    <div class="pizza-card">
+      <div class="pizza-left">
+        <img src="pizza card.jpg" alt="Pizza">
+      </div>
+      <div class="pizza-right">
+        <h2 class="pizza-title">Super Delicious Pizzas</h2>
+        <p class="pizza-desc">
+          Freshly baked with love! Explore our 6 mouthwatering pizza varieties topped with rich cheese, veggies, and
+          more.
+        </p>
+
+        <ul class="pizza-highlights">
+          <li>✔ Fresh ingredients</li>
+          <li>✔ Authentic Italian taste</li>
+          <li>✔ Crispy thin crust</li>
+          <li>✔ Melting cheese toppings</li>
+        </ul>
+
+        <a href="pizza.html" class="pizza-btn">Explore Menu</a>
+      </div>
+    </div>
+
+    </div>
+
+    <section class="testimonial-section">
+      <h2>Customer Review</h2>
+      <div class="arrow left" onclick="scrollSlider(-1)">&#10094;</div>
+      <div class="slider" id="slider">
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=20" alt="user">
+
+          <h3>Mari Annet</h3>
+          <span>15 August, 2024</span>
+          <p>The bruschetta starter was so fresh and flavorful. The perfect beginning to our meal!</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=5" alt="user">
+          <h3>Sophie Miller</h3>
+          <span>12 August, 2024</span>
+          <p>Refreshing mojitos and mocktails — perfect balance of sweetness and zest.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=25" alt="user">
+
+          <h3>Adam Ratkovski</h3>
+          <span>18 August, 2024</span>
+          <p>Loved the wood-fired pizza — thin crust, gooey cheese, and just the right amount of toppings.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+
+
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=52" alt="user">
+
+          <h3>Mark Josef</h3>
+          <span>20 August, 2024</span>
+          <p>The creamy Alfredo pasta was heavenly. It tasted authentic and full of rich flavors.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=30" alt="user">
+
+          <h3>Eli Golding</h3>
+          <span>22 August, 2024</span>
+          <p>Desserts were the highlight! The chocolate lava cake melted in the mouth — simply divine.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=54" alt="user">
+          <h3>David Brown</h3>
+          <span>27 August, 2024</span>
+          <p>The vegetable lasagna was cheesy, wholesome, and layered with fresh vegetables. A true comfort dish.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=8" alt="user">
+          <h3>Olivia White</h3>
+          <span>02 September, 2024</span>
+          <p>The margherita pizza had the perfect balance of crispy crust, tangy sauce, and fresh mozzarella.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="card">
+          <img src="https://i.pravatar.cc/70?img=35" alt="user">
+
+          <h3>James Wilson</h3>
+          <span>03 September, 2024</span>
+          <p>The tiramisu was light, creamy, and absolutely delicious — the best way to end a meal.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+      </div>
+      <div class="arrow right" onclick="scrollSlider(1)">&#10095;</div>
+    </section>
+
+    <script>
+      const slider = document.getElementById("slider");
+      function scrollSlider(direction) {
+        const cardWidth = slider.querySelector(".card").offsetWidth + 30;
+        slider.scrollBy({ left: direction * cardWidth, behavior: "smooth" });
+      }
+    </script>
+
+
+    <footer class="footer reveal" data-reveal="up">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <img src="blue.png" alt="Casa de Amore Logo">
+        </div>
+        <div class="footer-menu">
+          <h3>Quick Links</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+          <li><a href="food.html">Menu</a></li>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="gall.html">Gallery</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
+          <li><a href="upcomingevent.html">Upcoming Events</a></li>
+      </ul>
+        </div>
+        <div class="footer-social"><br>
+          <h3>Follow Us</h3><br><br>
+          <a href="#">Facebook</a> | <a href="#">Instagram</a><br><br><br><br><br>
+          <h3>We Accept</h3><br><br>
+          <div class="cards">
+            <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+            <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+            <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+            <img src="https://img.icons8.com/color/48/000000/discover.png" alt="Discover">
+          </div>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

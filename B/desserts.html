@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LARANA Italian Food</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background-color: #fdfdf8;
+      color: #2c2c2c;
+      display: flex;
+      /* height: 85vh; */
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      width: 50%;
+    }
+
+    .slideshow {
+      flex: 1;
+      height: 87vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slideshow-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: fade-in-out 15s infinite;
+    }
+
+    .slideshow-image:nth-child(1) {
+      background-image: url(public/cheesecake.jpg);
+      animation-delay: 0s;
+    }
+
+    .slideshow-image:nth-child(2) {
+      background-image: url(public/choco.jpg);
+      animation-delay: 5s;
+    }
+
+    .slideshow-image:nth-child(3) {
+      background-image: url(public/chia.jpg);
+      animation-delay: 10s;
+    }
+
+    .slideshow-image:nth-child(4) {
+      background-image: url(public/pie.jpg);
+      animation-delay: 15s;
+    }
+
+    @keyframes fade-in-out {
+      0% {
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      75% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .menu-section {
+      flex: 1;
+      padding: 40px;
+      background: #fff;
+      border-left: 5px solid white;
+      overflow-y: auto;
+      height: 85vh;
+    }
+
+    .menu-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #0d2b6b;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .menu-subtitle {
+      font-size: 1.6rem;
+      margin: 25px 0 15px;
+      text-align: center;
+      color: #2c3e50;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      padding: 22px 25px;
+      min-height: 60px;
+      margin-bottom: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s ease-in-out;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.04);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border: 1px solid #0d2b6b;
+
+    }
+
+    .menu-item h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      text-transform: capitalize;
+      margin: 0 0 8px;
+      color: #1a1a1a;
+    }
+
+    .menu-item p {
+      margin: 0;
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Price as pill badge */
+    .price {
+      display: inline-block;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      transition: background 0.3s;
+    }
+
+    .menu-item:hover .price {
+      background: #c2dcf5;
+    }
+
+    .add-to-cart {
+      padding: 10px 16px;
+      background-color: #c2dcf5;
+      color: #0d2b6b;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.1s ease, opacity 0.2s ease, background-color 0.2s ease;
+      position: absolute;
+      top: 50px;
+      /* below price pill */
+      right: 20px;
+    }
+
+    .add-to-cart:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    /* reserve space on the right for price/button so text doesn't hide */
+    .menu-item {
+      padding-right: 160px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffef9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px;
+    }
+
+    /* offset content below fixed topbar */
+    body {
+      padding-top: 76px;
+    }
+
+    .back-btn {
+      background: #e7edf7;
+      color: #0d2b6b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .back-btn:hover {
+      background: #d5e2f6;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+      background: #0d2b6b;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .cart-btn:hover {
+      background: #10388a;
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background-color: #007bff;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-weight: 500;
+    }
+
+    .menu-item {
+      padding-right: 160px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <button class="back-btn" id="backBtn" type="button" onclick="window.location.href='menu.html'">← Back</button>
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping" ></i><span id="cartCount" class="badge">0</span></a>
+  </div>
+
+  <div class="container">
+    <!-- Left Slideshow -->
+    <div class="slideshow">
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+    </div>
+  </div>
+
+  <!-- Right Menu -->
+  <section class="menu-section">
+    <h2 class="menu-title">Desserts</h2>
+
+    <div class="menu-item">
+      <h3>Casa Bella Vista Cheesecake <small>- Signature</small></h3>
+      <p>With homemade strawberry jam</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+
+    <div class="menu-item">
+      <h3>Baked Cheese Cake</h3>
+      <p>With fresh red berry coulis</p>
+      <p class="price">₹510</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Banoffee Pie</h3>
+      <p>Coffee, banana & dairy whipped cream</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Tiramisu</h3>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Chocolate Coulant</h3>
+      <p>& Vanilla ice cream</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>White Brownie</h3>
+      <p>& Mild caramel sauce</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Hot Apple Crumble</h3>
+      <p>& Vanilla ice cream</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Chia Coconut</h3>
+      <p>Homemade cherry jam, seasonal fruit & nuts</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Seasonal Fruit Tart</h3>
+      <p>& Vanilla ice cream</p>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <h2 class="menu-subtitle">Crêpes</h2>
+
+    <div class="menu-item">
+      <h3>Honey & Lemon</h3>
+      <p class="price">₹410</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Butter & Sugar</h3>
+      <p class="price">₹410</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Butter & Maple Syrup</h3>
+      <p class="price">₹410</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Nutella</h3>
+      <p class="price">₹470</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h3>Nutella, Ice Cream & Chocolate Sauce</h3>
+      <p class="price">₹490</p>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+  </section>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const CART_KEY = "cart";
+  const countEl = document.getElementById("cartCount");
+
+  function loadCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function saveCart(items) {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    updateCartCount();
+  }
+  function updateCartCount() {
+    if (!countEl) return;
+    const items = loadCart();
+    const total = items.reduce((sum, it) => sum + (Number(it.quantity) || 0), 0);
+    countEl.textContent = String(total);
+  }
+
+  // normalize price string like "₹490" or "490" -> numeric 490
+  function toNumberPrice(priceText) {
+    if (priceText == null) return 0;
+    // allow both "₹490" and "490" and " 490 " and "₹ 490.50"
+    const cleaned = String(priceText).replace(/[^0-9.]/g, "");
+    const n = parseFloat(cleaned);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  // Hook up all add-to-cart buttons
+  const buttons = document.querySelectorAll(".menu-item .add-to-cart, .add-to-cart");
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".menu-item");
+      if (!card) return;
+
+      // Find name and price (support both <p class="price">₹490</p>, <span class="price">490</span>, <div class="price">₹620</div>, or <b> in some pages)
+      const nameEl = card.querySelector("h3") || card.querySelector("b") || card.querySelector("p");
+      const priceEl = card.querySelector(".price, .menu-price, .smallprice");
+
+      const name = nameEl ? nameEl.textContent.trim() : "Item";
+      const priceText = priceEl ? priceEl.textContent.trim() : "0";
+      const unitPrice = toNumberPrice(priceText);
+
+      const cart = loadCart();
+
+      // find existing by name (ignore currency formatting)
+      const existing = cart.find(i => String(i.name).trim() === String(name).trim());
+
+      if (existing) {
+        // increment quantity and update subtotal
+        existing.quantity = (Number(existing.quantity) || 0) + 1;
+        existing.price = Number(existing.price) || unitPrice || existing.price || 0;
+        existing.subtotal = Number(existing.price) * Number(existing.quantity);
+      } else {
+        cart.push({
+          name: String(name).trim(),
+          quantity: 1,
+          price: unitPrice,
+          subtotal: unitPrice,
+          type: "food",
+          addedAt: Date.now()
+        });
+      }
+
+      saveCart(cart);
+
+      // tiny UI feedback
+      const prev = btn.textContent;
+      btn.textContent = "Added ✓";
+      setTimeout(() => btn.textContent = prev, 700);
+    });
+  });
+
+  // initial count
+  updateCartCount();
+});
+</script>
+
+
+</body>
+
+</html>

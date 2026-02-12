@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu - Casa de Amore</title>
+    <link rel="stylesheet" href="menu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="white.png">
+</head>
+
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="blue.png" alt="Casa de Amore Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="food.html">MENU</a></li>
+                <li><a href="reservation.html">RESERVATION</a></li>
+                <li><a href="aboutus.html">ABOUT</a></li>
+                <li><a href="gall.html">GALLERY</a></li>
+                <li><a href="upcomingevent.html">UPCOMING EVENTS</a></li>
+                <li><a href="achievements.html"> ACHIEVEMENTS</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="slider">
+                <div class="slide fade">
+                    <img src="pic6.jpg" alt="Food Image">
+                </div>
+                <div class="slide fade">
+                    <img src="pic4.jpg" alt="Food Image">
+                </div>
+                <div class="slide fade">
+                    <img src="pic3.jpg" alt="Food Image">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let slides = document.querySelectorAll(".slide");
+            slides.forEach(s => s.style.display = "none");
+            slideIndex++;
+            if (slideIndex > slides.length) {
+                slideIndex = 1
+            }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(showSlides, 2000);
+        }
+    </script>
+</body>
+
+</html>

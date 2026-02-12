@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Menu Manager</title>
+  <link rel="icon" type="image/png" href="white.png" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---------------------- GLOBAL ---------------------- */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f0;
+      margin: 0;
+      padding: 20px;
+      padding-top: 80px;
+    }
+
+    /* ---------------------- TOP BAR ---------------------- */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffef9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+      padding: 10px 14px;
+    }
+
+    .back-btn {
+      background: #e7edf7;
+      color: #0d2b6b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+
+    .back-btn:hover {
+      background: #d5e2f6;
+    }
+
+    /* ---------------------- MAIN WRAPPER ---------------------- */
+    .main {
+      max-width: 860px;
+      margin: 30px auto 0;
+    }
+
+    /* ---------------------- ADMIN FORM ---------------------- */
+    .admin-controls {
+      background: #f6fafd;
+      border: 1px solid #dbeafe;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .admin-controls h3 {
+      margin-top: 0;
+    }
+
+    .admin-controls form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-controls input,
+    .admin-controls select,
+    .admin-controls button {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    /* ---------------------- MENU CONTAINER ---------------------- */
+    .menu {
+      background: #fffef9;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+    }
+
+    .menu h2 {
+      font-size: 26px;
+      color: #0d2b6b;
+      margin-top: 0;
+    }
+
+    .menu-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ---------------------- MENU ITEM (CARD) ---------------------- */
+    .menu-item {
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(12px);
+      padding: 22px 25px;
+      margin-bottom: 25px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      position: relative;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ---------------------- CATEGORY TAG ---------------------- */
+    .menu-category-mark {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: #f7ffb0;
+      color: #4a4a4a;
+      font-size: .82rem;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---------------------- PRICE BADGE ---------------------- */
+    .menu-price {
+      background: #c2dcf5;
+      color: #0d2b6b;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: .95rem;
+      font-weight: 600;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+    }
+
+    /* ---------------------- DESCRIPTION ---------------------- */
+    .menu-desc {
+      margin-top: 10px;
+      margin-bottom: 12px;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ---------------------- BUTTONS ---------------------- */
+    .edit-dish,
+    .delete-dish {
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      margin-right: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .edit-dish {
+      background: #e7edf7;
+      color: #0d2b6b;
+    }
+
+    .delete-dish {
+      background: #fdeaea;
+      color: #d62828;
+    }
+
+    .edit-dish:hover {
+      background: #d7e0f3;
+    }
+
+    .delete-dish:hover {
+      background: #ffbcbc;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <button class="back-btn" onclick="window.location.href='food.html'">← Menu</button>
+    <span style="font-weight:600;font-size:1.04rem;letter-spacing:.7px;">Admin Panel</span>
+  </div>
+  <div class="main">
+    <div class="admin-controls">
+      <h3>Add / Edit Dish</h3>
+      <form id="dishForm">
+        <input type="hidden" id="editIndex" value="">
+        <select id="dishCategory" required>
+          <option disabled selected value="">Category</option>
+          <option value="Pasta">Pasta</option>
+          <option value="Salads">Salads</option>
+          <option value="Starters">Starters</option>
+          <option value="Desserts">Desserts</option>
+          <option value="Pizza">Pizza</option>
+          <option value="Drinks">Drinks</option>
+          <option value="Main_Course">Main Cousre</option>
+          <option value="Soups">Soups</option>
+        </select>
+        <input type="text" id="dishName" placeholder="Dish Name" required />
+        <input type="text" id="dishDesc" placeholder="Description" required />
+        <input type="number" id="dishPrice" placeholder="Price (₹)" required min="0" />
+        <button type="submit">Add / Update</button>
+        <button type="button" id="cancelEdit" style="display:none;">Cancel</button>
+      </form>
+    </div>
+    <div class="menu">
+      <h2>Current Menu (all categories)</h2>
+      <div class="menu-list" id="menuList"></div>
+    </div>
+  </div>
+  <script>
+    // -- CATEGORY UPGRADE MENU & ADMIN CONTROLS --
+    const MENU_KEY = "menu_v2";
+    const defaultMenu = [
+      { category: "Pasta", name: "PEPERONCINO AGLIO", desc: "olive oil, sundried garlic, red chili and parmesan", price: 610 },
+      { category: "Salads", name: "CAESAR SALAD", desc: "classic Caesar with parmesan and house dressing", price: 420 },
+      { category: "Starters", name: "BRUSCHETTA", desc: "grilled bread, fresh tomato, basil, olive oil", price: 350 },
+      { category: "Desserts", name: "TIRAMISU", desc: "classic Italian dessert", price: 320 },
+      { category: "Pizza", name: "MARGHERITA", desc: "tomato sauce, mozzarella, basil", price: 480 },
+      // ... (add the rest)
+    ];
+    function loadMenu() {
+      try {
+        const m = JSON.parse(localStorage.getItem(MENU_KEY));
+        return Array.isArray(m) && m.length ? m : defaultMenu;
+      } catch { return defaultMenu; }
+    }
+    function saveMenu(menu) {
+      localStorage.setItem(MENU_KEY, JSON.stringify(menu));
+    }
+    const dishForm = document.getElementById("dishForm");
+    const dishCategoryInput = document.getElementById("dishCategory");
+    const dishNameInput = document.getElementById("dishName");
+    const dishDescInput = document.getElementById("dishDesc");
+    const dishPriceInput = document.getElementById("dishPrice");
+    const editIndexInput = document.getElementById("editIndex");
+    const cancelEditBtn = document.getElementById("cancelEdit");
+    function resetForm() {
+      editIndexInput.value = "";
+      dishCategoryInput.value = "";
+      dishNameInput.value = "";
+      dishDescInput.value = "";
+      dishPriceInput.value = "";
+      cancelEditBtn.style.display = "none";
+      dishForm.querySelector('button[type="submit"]').textContent = "Add / Update";
+    }
+    dishForm.onsubmit = function (e) {
+      e.preventDefault();
+      const menu = loadMenu();
+      const category = dishCategoryInput.value;
+      const name = dishNameInput.value.trim();
+      const desc = dishDescInput.value.trim();
+      const price = Number(dishPriceInput.value);
+      const editIndex = editIndexInput.value;
+      if (editIndex !== "") {
+        menu[parseInt(editIndex)] = { category, name, desc, price };
+      } else {
+        menu.push({ category, name, desc, price });
+      }
+      saveMenu(menu);
+      renderMenu(menu);
+      resetForm();
+    };
+    cancelEditBtn.onclick = resetForm;
+    function renderMenu(menu) {
+      const menuList = document.getElementById('menuList');
+      menuList.innerHTML = '';
+      menu.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = "menu-item";
+        div.innerHTML = `
+          <span class="menu-category-mark">${item.category}</span>
+          <b>${item.name}</b>
+          <span class="menu-price">₹${item.price}</span>
+          <div class="menu-desc">${item.desc}</div>
+          <button class="edit-dish" data-idx="${idx}">Edit</button>
+          <button class="delete-dish" data-idx="${idx}">Delete</button>
+        `;
+        menuList.appendChild(div);
+      });
+      Array.from(document.getElementsByClassName("edit-dish")).forEach(btn => {
+        btn.onclick = function () {
+          const idx = +this.dataset.idx;
+          const menu = loadMenu();
+          dishCategoryInput.value = menu[idx].category;
+          dishNameInput.value = menu[idx].name;
+          dishDescInput.value = menu[idx].desc;
+          dishPriceInput.value = menu[idx].price;
+          editIndexInput.value = idx;
+          cancelEditBtn.style.display = "inline-block";
+          dishForm.querySelector('button[type="submit"]').textContent = "Update Dish";
+          dishCategoryInput.focus();
+        };
+      });
+      Array.from(document.getElementsByClassName("delete-dish")).forEach(btn => {
+        btn.onclick = function () {
+          const idx = +this.dataset.idx;
+          if (confirm("Delete this dish?")) {
+            const menu = loadMenu();
+            menu.splice(idx, 1);
+            saveMenu(menu);
+            renderMenu(menu);
+            if (editIndexInput.value === String(idx)) resetForm();
+          }
+        };
+      });
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMenu(loadMenu());
+      resetForm();
+    });
+  </script>
+</body>
+
+</html>

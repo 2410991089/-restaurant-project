@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Us - Casa de Amore</title>
+<link rel = stylesheet href="aboutus.css">
+<link rel="icon" type="image/png" href="white.png" >
+</head>
+<body>
+  <div class="hero">
+    <div class="slideshow">
+      <div class="slide" style="background-image:url('about1.jpg');"></div>
+      <div class="slide" style="background-image:url('aah4.webp.jpg');"></div>
+      <div class="slide" style="background-image:url('aah2.jpg');"></div>
+      <div class="slide" style="background-image:url('aah3.webp.jpg');"></div>
+    </div>
+    <div class="menu"><a href="menu.html" style="text-decoration: none;color: white;">☰ Menu</a></div>
+    <div class="logo">Casa de Amore <span>ESTD. 2025</span></div>
+    <h1>ABOUT US</h1>
+  </div>
+  <nav class="reveal" data-reveal="down">
+    <div style="font-size:25px;"><a href="topic.html" style="text-decoration: none;color: white;">☰ Menu</a></div>
+    <div style="font-family:'Brush Script MT', cursive; font-size:42px;">Casa de Amore</div>
+    <div></div>
+  </nav>
+
+  <section class="about-section reveal" data-reveal="up">
+    <h1>ABOUT US</h1><br>
+    <p>Welcome to <b>Casa de Amore</b>, a culinary haven where nature meets indulgence. Situated in the heart of the city,Casa de Amore is renowned for
+      its commitment to organic cocktails, delightful cuisine, and enchanting interiors. Step into a world where sustainability and taste
+      intertwine seamlessly. The bar boasts a wide selection of meticulously crafted organic cocktails, using only the freshest ingredients 
+      sourced from local farms and gardens. Sip on refreshing concoctions that are as vibrant in taste as they are in appearance, knowing that
+      every sip supports a sustainable and eco-conscious ethos.<br><br>
+
+      As you venture further, the aroma of delightful food beckons you to explore the culinary wonders that await. The menu is a masterpiece of 
+      flavors, where seasonal produce takes center stage. Each dish is expertly crafted, showcasing the natural beauty of the ingredients and 
+      providing a harmonious symphony of tastes and textures. From farm-to-table salads bursting with freshness to succulent mains that dance on 
+      your palate, Casa de Amore’s culinary creations will leave you craving for more. Beyond the culinary delights, the enchanting interiors of 
+      Casa de Amore transport you to a realm of elegance and charm.<br><br>
+      
+      With its warm lighting, lush greenery, and tasteful design elements, every corner of the restaurant is a feast for the eyes.</p>
+  </section>
+
+  <section class="features reveal" data-reveal="zoom">
+    <img src="about4.jpg" alt="">
+  </section>
+
+  <section class="gallery reveal" data-reveal="up">
+    <h1>Gallery</h1>
+    <div class="div1">
+      <img src="hero-1.jpg" alt="" Style="height: 300px ;">
+      <img src="image2.jpg" alt="">
+      <img src="hero-2.jpg" alt="" Style="height: 300px;">
+    </div>
+    <div class="div2">
+      <img src="image5.jpg" alt="">
+      <img src="image6.jpg" alt="">
+      <img src="pin3.jpg" alt="">
+    </div>
+    <div class="div3">
+      <img src="pin4.jpg" alt="">
+      <img src="pin2.jpg" alt="">
+      <img src="image3.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="contact-section reveal" data-reveal="up">
+    <div class="contact-image">
+      <img src="wow1.jpg" alt="Romeo Lane">
+    </div>
+    <div class="contact-text">
+      <h2>CONTACT CASA DE AMORE</h2>
+      <p>
+        For inquiries or reservations, contact Casa de Amore. Our team is here to ensure you have an exceptional dining experience. 
+        Reach out to us via phone at <b>+91 – 1234567890</b> or email at <b>info@casadeamore.com</b>. 
+        We look forward to welcoming you and making your time with us memorable.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer reveal" data-reveal="up">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="blue.png" alt="Casa de Amore Logo">
+      </div>
+      <div class="footer-menu">
+        <h3>QUICK LINKS</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="food.html">Menu</a></li>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="gall.html">Gallery</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
+          <li><a href="upcomingevent.html">Upcoming Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-social"><br>
+        <h3>Follow Us</h3><br><br>
+        <a href="#">Facebook</a> | <a href="#">Instagram</a><br><br><br><br><br>
+        <h3>We Accept</h3><br><br>
+        <div class="cards">
+          <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+          <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+          <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+          <img src="https://img.icons8.com/color/48/000000/discover.png" alt="Discover">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  /* Page fade-in */
+  window.addEventListener('load', () => {
+    document.body.classList.add('page-loaded');
+  });
+
+  /* Sticky nav after hero */
+  const nav = document.querySelector('nav');
+  const hero = document.querySelector('.hero');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY >= hero.offsetHeight) nav.classList.add('fixed');
+    else nav.classList.remove('fixed');
+  });
+
+  /* Reveal-on-scroll with IntersectionObserver */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const el = entry.target;
+        // stagger children if any
+        if (el.dataset.staggerChildren === 'true'){
+          [...el.children].forEach((child, i) => {
+            child.classList.add('reveal');
+            setTimeout(()=> child.classList.add('in'), i*120);
+          });
+        }
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  }, {threshold: 0.15, rootMargin:"0px 0px -8% 0px"});
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* 3D tilt on gallery images (kept from your code, smoother reset) */
+  document.querySelectorAll(".gallery img").forEach(img => {
+    let rafId = null;
+    img.addEventListener("mousemove", e => {
+      const bounds = img.getBoundingClientRect();
+      const x = e.clientX - bounds.left;
+      const y = e.clientY - bounds.top;
+      const rx = ((y - bounds.height/2) / (bounds.height/2)) * -6; /* tilt up/down */
+      const ry = ((x - bounds.width/2)  / (bounds.width/2))  * 10; /* tilt left/right */
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        img.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px) scale(1.05)`;
+
+      });
+    });
+
+    img.addEventListener("mouseleave", () => {
+      img.style.transition = "transform .18s ease-out";
+      img.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)";
+      setTimeout(()=> img.style.transition = "", 220);
+    });
+  });
+</script>
+</body>
+</html>

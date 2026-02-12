@@ -1,0 +1,88 @@
+/* copied from original gallery.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: white;
+    color: #0A2A66;
+}
+
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: url('/assets/gallery9.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.menu {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.logo {
+    position: absolute;
+    top: 20px;
+    font-size: 30px;
+    font-family: 'Brush Script MT', cursive;
+    z-index: 2;
+}
+
+.gallery {
+    text-align: center;
+    padding: 40px 20px;
+    color: #0a2a59;
+}
+
+.gallery img {
+    width: 350px;
+    margin: 30px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform .15s ease-out;
+}
+
+.contact-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0A2A66;
+    padding: 100px 0;
+}
+
+.footer {
+    background-color: white;
+    padding: 40px 60px;
+    border-top: 2px solid #eee;
+}
+
+.reveal {
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: none;
+}

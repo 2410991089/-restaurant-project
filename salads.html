@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Salads Menu</title>
+  <link rel="icon" type="image/png" href="white.png" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="menupage.css">
+  <style>
+    .slideshow-image:nth-child(1) {
+      background-image: url(../burrata.jpg);
+      animation-delay: 0s;
+    }
+
+    .slideshow-image:nth-child(2) {
+      background-image: url(../tomato.jpg);
+      animation-delay: 5s;
+    }
+
+    .slideshow-image:nth-child(3) {
+      background-image: url(../guacamole1.jpg);
+      animation-delay: 10s;
+    }
+
+    .slideshow-image:nth-child(4) {
+      background-image: url(../caesar_salad.jpg);
+      animation-delay: 15s;
+    }
+
+    @keyframes fade-in-out {
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      10%,
+      40% {
+        opacity: 1;
+      }
+
+      60%,
+      90% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <button class="back-btn" onclick="window.location.href='food.html'">← Home</button>
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount"
+        class="badge">0</span></a>
+  </div>
+  <div class="container">
+    <div class="slideshow">
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+      <div class="slideshow-image"></div>
+    </div>
+    <div class="menu">
+      <h2>Salads</h2>
+      <div class="menu-list" id="menuList"></div>
+    </div>
+  </div>
+  <script>
+    // CATEGORY FILTERED MENU
+    const CATEGORY = "Salads";
+    const MENU_KEY = "menu_v2";
+    function loadMenu() {
+      try {
+        const m = JSON.parse(localStorage.getItem(MENU_KEY));
+        return Array.isArray(m) ? m : [];
+      } catch { return []; }
+    }
+    function renderMenu(menu) {
+      const menuList = document.getElementById('menuList');
+      menuList.innerHTML = '';
+      menu.filter(item => item.category === CATEGORY).forEach(item => {
+        const div = document.createElement('div');
+        div.className = "menu-item";
+        div.innerHTML = `
+          <b>${item.name}</b>
+          <span class="menu-price">₹${item.price}</span>
+          <button class="add-to-cart" type="button">Add to cart</button>
+          <div class="menu-desc">${item.desc}</div>
+        `;
+        menuList.appendChild(div);
+      });
+      bindAddToCart();
+    }
+    // -- CART --
+    const CART_KEY = "cart";
+    const countEl = document.getElementById("cartCount");
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; }
+    }
+    function saveCart(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); }
+    function updateCartCount() {
+      if (!countEl) return;
+      const items = loadCart();
+      const total = items.reduce((s, i) => s + (parseInt(i.quantity || 1, 10) || 1), 0);
+      countEl.textContent = String(total);
+    }
+    function bindAddToCart() {
+      const buttons = document.querySelectorAll(".menu-item .add-to-cart");
+      buttons.forEach(btn => {
+        btn.onclick = function () {
+          const item = btn.closest(".menu-item");
+          const name = item.querySelector("b")?.textContent.trim() || "Item";
+          const price = item.querySelector(".menu-price")?.textContent.trim() || "";
+          const cart = loadCart();
+          const existing = cart.find(i => i.name === name && i.price === price);
+          if (existing) existing.quantity = (parseInt(existing.quantity || 1, 10) + 1);
+          else cart.push({ name, price, quantity: 1, addedAt: Date.now() });
+          saveCart(cart);
+          btn.textContent = "Added ✓";
+          updateCartCount();
+        };
+      });
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMenu(loadMenu());
+      updateCartCount();
+    });
+  </script>
+</body>
+
+</html>
